@@ -1968,6 +1968,7 @@ function photoOf(id){
   var ks=['basit','minshawi','husary','banna','tablawi','rifai','huthaifi','ghamdi','yassen','sayegh'];
   for(var i=0;i<ks.length;i++)if(id.indexOf(ks[i])>=0&&IMGS[ks[i]]&&IMGS[ks[i]].f)return IMGS[ks[i]].f;
   if(IMGS[id]&&IMGS[id].f)return IMGS[id].f;
+  for(var q=0;q<ALL.length;q++){var S=ALL[q];if(S&&S.id===id&&S.img&&/^flag-/.test(S.img))return '/avatars/'+S.img+'.png';}
  }catch(e){}
  return '/quran-trial/img/ico.png';
 }
