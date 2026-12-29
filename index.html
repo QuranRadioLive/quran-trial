@@ -854,8 +854,8 @@ header,.sbox{display:none!important}
     <circle cx="195" cy="188" r="88" fill="none" stroke="rgba(224,195,119,.16)" stroke-width="1"/>
     <g id="v2names"></g>
     <g id="v2needle">
-      <line id="v2nd" x1="195" y1="188" x2="195" y2="96" stroke="url(#gold)" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
-      <g id="v2ndTip"><circle cx="195" cy="96" r="3" fill="#f8e7b4"/><circle cx="195" cy="96" r="6" fill="none" stroke="rgba(248,231,180,.35)" stroke-width="1"/></g>
+      <line id="v2nd" x1="195" y1="188" x2="195" y2="101" stroke="url(#gold)" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
+      <g id="v2ndTip"><circle cx="195" cy="101" r="3" fill="#f8e7b4"/><circle cx="195" cy="101" r="6" fill="none" stroke="rgba(248,231,180,.35)" stroke-width="1"/></g>
     </g>
   </svg>
   <div class="d2-core">
@@ -2005,15 +2005,17 @@ function v2ring(){
     Ri+=need;
     t.setAttribute('x',CX+Math.cos(rad)*Ri);t.setAttribute('y',CY+Math.sin(rad)*Ri+3.6);
    }
-   if(i===0){var b0=t.getBBox(); if(b0.x+b0.width>198){var sh=198-(b0.x+b0.width); t.setAttribute('x',(CX+Math.cos(rad)*Ri+sh).toFixed(1));}}
+   if(i===0){Ri=107; t.setAttribute('x',CX);t.setAttribute('y',CY+Math.sin(rad)*Ri+3.6);}
    t.addEventListener('click',function(ev){ev.stopPropagation();try{play(x.st)}catch(e){}});
    var l=document.createElementNS(NS,'line');
-   l.setAttribute('x1',CX+Math.cos(rad)*(R-4));l.setAttribute('y1',CY+Math.sin(rad)*(R-4));
-   l.setAttribute('x2',CX+Math.cos(rad)*(R+9));l.setAttribute('y2',CY+Math.sin(rad)*(R+9));
+   var rIn=(i===0?R-8:R-4),rOut=(i===0?R+3:R+9);
+   l.setAttribute('x1',CX+Math.cos(rad)*rIn);l.setAttribute('y1',CY+Math.sin(rad)*rIn);
+   l.setAttribute('x2',CX+Math.cos(rad)*rOut);l.setAttribute('y2',CY+Math.sin(rad)*rOut);
    l.setAttribute('stroke','rgba(224,195,119,.35)');l.setAttribute('stroke-width',1);l.setAttribute('id','v2tk'+i);
    gT.appendChild(l);
   });
   for(var k=0;k<120;k++){
+   if(k<=2||k>=118)continue;
    var a2=k*3,rad2=a2*Math.PI/180,inn=(k%10===0?8:4);
    var l2=document.createElementNS(NS,'line');
    l2.setAttribute('x1',CX+Math.cos(rad2)*122);l2.setAttribute('y1',CY+Math.sin(rad2)*122);
