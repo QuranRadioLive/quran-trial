@@ -482,9 +482,9 @@ body[data-period="isha"] #v2 .d2-bg .d2-stars{opacity:.7}
 #v2 .d2-ic svg{width:17px;height:17px;stroke:#e0c377;fill:none;stroke-width:1.6;stroke-linecap:round}
 #v2 .d2-stage{position:relative;z-index:2;display:flex;justify-content:center;margin-top:0;margin-left:-14px;margin-right:-14px}
 #v2 svg.d2-astro{display:block;position:relative;z-index:1;width:100%;max-width:390px;height:auto}
-#v2 .d2-nm{font-size:10.5px;fill:#c2dacc;font-family:inherit;letter-spacing:.2px}
-#v2 .d2-nm.d2-on{fill:#f8e7b4;font-weight:700}
-#v2 .d2-core{position:absolute;top:0;left:0;right:0;bottom:0;height:auto;display:flex;flex-direction:column;
+#v2 .d2-nm{font-size:10.2px;fill:#c8dccf;font-family:inherit;letter-spacing:0;font-weight:600;filter:drop-shadow(0 1px 3px rgba(2,10,7,.85))}
+#v2 .d2-nm.d2-on{fill:#c8dccf;font-weight:600}
+#v2 .d2-core{position:absolute;top:0;left:0;right:0;bottom:0;height:auto;z-index:3;display:flex;flex-direction:column;
  align-items:center;justify-content:center;text-align:center;pointer-events:none}
 #v2 .d2-ava{position:relative;width:64px;height:64px;margin-bottom:6px;border-radius:50%}
 #v2 .d2-ava:before{content:"";position:absolute;inset:-20px;border-radius:50%;
@@ -662,7 +662,8 @@ body[data-period="isha"] #v2 .d2-bg .d2-scrim{background:
  linear-gradient(180deg,rgba(4,15,12,.58) 0px,rgba(4,15,12,.30) 72px,rgba(4,15,12,0) 140px),
  linear-gradient(180deg,rgba(4,14,16,.56) 0%,rgba(5,18,20,.40) 10%,rgba(5,20,20,.26) 22%,rgba(5,20,20,.30) 38%,rgba(5,18,17,.44) 50%,rgba(4,15,13,.60) 62%,rgba(4,13,11,.78) 74%,rgba(4,13,11,.90) 88%,rgba(4,13,11,.94) 100%),
  radial-gradient(120% 34% at 50% 0%,rgba(90,140,170,.10),rgba(90,140,170,0) 62%)}
-#v2 .d2-bg .d2-vign{position:absolute;left:50%;top:-9px;width:520px;height:520px;margin-left:-260px;pointer-events:none;
+#v2 .d2-bg .d2-photo-b{filter:blur(22px) brightness(.88) saturate(.94)!important;-webkit-mask-image:radial-gradient(72% 58% at 50% 30.5%,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 46%,rgba(0,0,0,.18) 74%,rgba(0,0,0,0) 93%);mask-image:radial-gradient(72% 58% at 50% 30.5%,rgba(0,0,0,.92) 0%,rgba(0,0,0,.62) 46%,rgba(0,0,0,.18) 74%,rgba(0,0,0,0) 93%)}
+#v2 .d2-bg .d2-vign{display:none;position:absolute;left:50%;top:-9px;width:520px;height:520px;margin-left:-260px;pointer-events:none;
  background:radial-gradient(50% 50% at 50% 50%,rgba(3,13,10,.12),rgba(3,13,10,.06) 52%,rgba(3,13,10,0) 76%)}
 #v2 .d2-hero{position:relative;z-index:2;margin:150px 16px 0;padding:9px 12px 8px;border-radius:22px;
  background:rgba(9,29,23,.50);-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%);
@@ -813,7 +814,7 @@ header,.sbox{display:none!important}
 <main>
 
 <div id="v2">
-<div class="d2-bg"><div class="d2-photo"></div><div class="d2-scrim"></div><div class="d2-vign"></div><div class="d2-l1"></div><div class="d2-l2"></div><div class="d2-stars"></div></div>
+<div class="d2-bg"><div class="d2-photo"></div><div class="d2-photo d2-photo-b"></div><div class="d2-scrim"></div><div class="d2-vign"></div><div class="d2-l1"></div><div class="d2-l2"></div><div class="d2-stars"></div></div>
 
 <div class="d2-hd">
   <div class="d2-brand"><div class="d2-btxt"><img class="d2-bwm" src="/quran-trial/img/wm.png" alt="مذياع القرآن"><img class="d2-bsl" src="/quran-trial/img/sl.png" alt="إذاعات القرآن الكريم بث مباشر"></div><img class="d2-bico" src="logo.svg" alt=""></div>
@@ -837,8 +838,8 @@ header,.sbox{display:none!important}
         <stop offset="100%" stop-color="rgba(224,195,119,0)"/>
       </radialGradient>
     </defs>
-    <circle cx="195" cy="188" r="124" fill="url(#inner)"/>
-    <circle cx="195" cy="188" r="106" fill="url(#halo)"/>
+    <circle cx="195" cy="188" r="94" fill="#0a241d"/>
+    <circle cx="195" cy="188" r="95" fill="rgba(6,26,20,.55)"/>
     <circle cx="195" cy="188" r="122" fill="none" stroke="rgba(224,195,119,.28)" stroke-width="1"/>
     <circle cx="195" cy="188" r="117" fill="none" stroke="rgba(224,195,119,.08)" stroke-width=".8"/>
     <g id="v2ticks"></g>
@@ -2096,4 +2097,8 @@ setTimeout(function(){try{v2ring()}catch(e){}},1500);
 })();
 
 </script>
+<style>.d2-vign{display:block!important;background:radial-gradient(ellipse 80% 64% at 50% 30%,rgba(0,0,0,0) 42%,rgba(4,14,11,.38) 74%,rgba(3,10,8,.72) 100%)!important;}</style>
+<style>.d2-photo-b{display:none!important}</style>
+<style>#v2 .d2-stage:before{background:radial-gradient(118% 112% at 50% 31%,rgba(4,16,12,.60) 0%,rgba(4,16,12,.44) 42%,rgba(4,16,12,.18) 70%,rgba(4,16,12,.04) 88%,rgba(4,16,12,0) 100%)!important;border-radius:50%!important}</style>
+<style>#v2 .d2-ring{box-shadow:none!important;filter:none!important}</style>
 </body></html>
