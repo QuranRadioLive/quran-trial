@@ -838,8 +838,8 @@ header,.sbox{display:none!important}
         <stop offset="100%" stop-color="rgba(224,195,119,0)"/>
       </radialGradient>
     </defs>
-    <circle cx="195" cy="188" r="94" fill="#0a241d"/>
-    <circle cx="195" cy="188" r="95" fill="rgba(6,26,20,.55)"/>
+    <circle cx="195" cy="188" r="116" fill="#0a241d"/>
+    <circle cx="195" cy="188" r="117" fill="rgba(6,26,20,.55)"/>
     <circle cx="195" cy="188" r="122" fill="none" stroke="rgba(224,195,119,.28)" stroke-width="1"/>
     <circle cx="195" cy="188" r="117" fill="none" stroke="rgba(224,195,119,.08)" stroke-width=".8"/>
     <g id="v2ticks"></g>
@@ -1973,7 +1973,7 @@ function photoOf(id){
  }catch(e){}
  return '/quran-trial/img/ico.png';
 }
-var CX=195,CY=188,R=96,RNR=172;
+var CX=195,CY=188,R=96,RNR=107;
 function pt(r,deg){var q=deg*Math.PI/180;return [CX+Math.cos(q)*r,CY+Math.sin(q)*r]}
 function v2ring(){
  if(!ALL||!ALL.length)return;
@@ -2111,4 +2111,5 @@ body[data-period="maghrib"] #v2 .d2-bg .d2-photo{background-image:url(/quran-tri
 body[data-period="isha"] #v2 .d2-bg .d2-photo{background-image:url(/quran-trial/img/bg-isha-1080.png)!important}
 #v2 .d2-scrim,#v2 .d2-vign,#v2 .d2-photo-b,#v2 .d2-stage:before,#v2 .d2-l1,#v2 .d2-l2,#v2 .d2-stars{display:none!important}
 </style>
+<style>#v2 .d2-brand{height:38px!important}#v2 .d2-stage{margin-top:-63px!important}#v2 .d2-hd{padding-bottom:0!important;margin-bottom:0!important}</style>
 </body></html>
