@@ -484,7 +484,7 @@ body[data-period="isha"] #v2 .d2-bg .d2-stars{opacity:.7}
 #v2 svg.d2-astro{display:block;position:relative;z-index:1}
 #v2 .d2-nm{font-size:10.5px;fill:#c2dacc;font-family:inherit;letter-spacing:.2px}
 #v2 .d2-nm.d2-on{fill:#f8e7b4;font-weight:700}
-#v2 .d2-core{position:absolute;top:0;left:0;right:0;height:252px;display:flex;flex-direction:column;
+#v2 .d2-core{position:absolute;top:0;left:0;right:0;height:376px;display:flex;flex-direction:column;
  align-items:center;justify-content:center;text-align:center;pointer-events:none}
 #v2 .d2-ava{position:relative;width:64px;height:64px;margin-bottom:6px;border-radius:50%}
 #v2 .d2-ava:before{content:"";position:absolute;inset:-20px;border-radius:50%;
@@ -496,7 +496,7 @@ body[data-period="isha"] #v2 .d2-bg .d2-stars{opacity:.7}
 #v2 .d2-whoWrap{position:relative;width:100%;height:42px;margin-top:5px}
 #v2 .d2-lay{position:absolute;left:0;right:0;top:0;opacity:0}
 #v2 .d2-lay.d2-on{opacity:1}
-#v2 .d2-core .d2-who{font-size:15px;font-weight:700;color:#fff;line-height:1.25;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+#v2 .d2-core .d2-who{font-size:14px;font-weight:700;color:#fff;line-height:1.25;text-shadow:0 2px 8px rgba(0,0,0,.55)}
 #v2 .d2-core .d2-sub{font-size:9.5px;color:#e0c684;margin-top:3px;letter-spacing:.2px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 #v2 .d2-core .d2-eq{display:flex;gap:2.6px;align-items:flex-end;height:12px;margin-top:5px}
 #v2 .d2-core .d2-eq i{width:2.2px;border-radius:2px;background:linear-gradient(180deg,#f8e7b4,#c8a552)}
@@ -821,7 +821,7 @@ header,.sbox{display:none!important}
 </div>
 
 <div class="d2-stage">
-  <svg class="d2-astro" width="390" height="252" viewBox="0 0 390 252">
+  <svg class="d2-astro" width="390" height="376" viewBox="0 0 390 376">
     <defs>
       <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#fff4cf"/><stop offset=".45" stop-color="#e0c377"/><stop offset="1" stop-color="#a9873a"/>
@@ -837,19 +837,19 @@ header,.sbox{display:none!important}
         <stop offset="100%" stop-color="rgba(224,195,119,0)"/>
       </radialGradient>
     </defs>
-    <circle cx="195" cy="126" r="124" fill="url(#inner)"/>
-    <circle cx="195" cy="126" r="106" fill="url(#halo)"/>
-    <circle cx="195" cy="126" r="122" fill="none" stroke="rgba(224,195,119,.28)" stroke-width="1"/>
-    <circle cx="195" cy="126" r="117" fill="none" stroke="rgba(224,195,119,.08)" stroke-width=".8"/>
+    <circle cx="195" cy="188" r="124" fill="url(#inner)"/>
+    <circle cx="195" cy="188" r="106" fill="url(#halo)"/>
+    <circle cx="195" cy="188" r="122" fill="none" stroke="rgba(224,195,119,.28)" stroke-width="1"/>
+    <circle cx="195" cy="188" r="117" fill="none" stroke="rgba(224,195,119,.08)" stroke-width=".8"/>
     <g id="v2ticks"></g>
-    <circle cx="195" cy="126" r="96" fill="none" stroke="rgba(224,195,119,.07)" stroke-width="6"/>
-    <circle cx="195" cy="126" r="96" fill="none" stroke="url(#gold)" stroke-width="1.4" opacity=".72"/>
+    <circle cx="195" cy="188" r="96" fill="none" stroke="rgba(224,195,119,.07)" stroke-width="6"/>
+    <circle cx="195" cy="188" r="96" fill="none" stroke="url(#gold)" stroke-width="1.4" opacity=".72"/>
     <path id="v2arc" d="" fill="none" stroke="url(#gold)" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>
-    <circle cx="195" cy="126" r="88" fill="none" stroke="rgba(224,195,119,.16)" stroke-width="1"/>
+    <circle cx="195" cy="188" r="88" fill="none" stroke="rgba(224,195,119,.16)" stroke-width="1"/>
     <g id="v2names"></g>
     <g id="v2needle">
-      <line id="v2nd" x1="195" y1="126" x2="195" y2="34" stroke="url(#gold)" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
-      <g id="v2ndTip"><circle cx="195" cy="34" r="3" fill="#f8e7b4"/><circle cx="195" cy="34" r="6" fill="none" stroke="rgba(248,231,180,.35)" stroke-width="1"/></g>
+      <line id="v2nd" x1="195" y1="188" x2="195" y2="96" stroke="url(#gold)" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>
+      <g id="v2ndTip"><circle cx="195" cy="96" r="3" fill="#f8e7b4"/><circle cx="195" cy="96" r="6" fill="none" stroke="rgba(248,231,180,.35)" stroke-width="1"/></g>
     </g>
   </svg>
   <div class="d2-core">
@@ -1972,7 +1972,7 @@ function photoOf(id){
  }catch(e){}
  return '/quran-trial/img/ico.png';
 }
-var CX=195,CY=126,R=96,RNR=108;
+var CX=195,CY=188,R=96,RNR=172;
 function pt(r,deg){var q=deg*Math.PI/180;return [CX+Math.cos(q)*r,CY+Math.sin(q)*r]}
 function v2ring(){
  if(!ALL||!ALL.length)return;
@@ -2017,7 +2017,7 @@ function v2ring(){
  var A=pt(R,-90),B=pt(R,ang),nd=$('v2nd'),tip=$('v2ndTip'),arc=$('v2arc');
  var e=pt(R-4,ang);
  if(nd){nd.setAttribute('x2',e[0].toFixed(1));nd.setAttribute('y2',e[1].toFixed(1))}
- if(tip)tip.setAttribute('transform','translate('+(e[0]-195)+','+(e[1]-34)+')');
+ if(tip)tip.setAttribute('transform','translate('+(e[0]-195)+','+(e[1]-96)+')');
  if(arc){
   var big=(ang+90)>180?1:0;
   arc.setAttribute('d','M '+A[0].toFixed(1)+' '+A[1].toFixed(1)+' A 96 96 0 '+big+' 1 '+B[0].toFixed(1)+' '+B[1].toFixed(1));
