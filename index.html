@@ -1978,7 +1978,7 @@ function photoOf(id){
  }catch(e){}
  return '/quran-trial/img/ico.png';
 }
-var CX=195,CY=188,R=96,RNR=107;
+var CX=195,CY=188,R=96,RNR=158;
 function pt(r,deg){var q=deg*Math.PI/180;return [CX+Math.cos(q)*r,CY+Math.sin(q)*r]}
 function v2ring(){
  if(!ALL||!ALL.length)return;
@@ -1992,11 +1992,21 @@ function v2ring(){
   list.forEach(function(x,i){
    var a=-90+(360/RN)*i,rad=a*Math.PI/180;
    var t=document.createElementNS(NS,'text');
-   t.setAttribute('x',CX+Math.cos(rad)*RNR);t.setAttribute('y',CY+Math.sin(rad)*RNR+3.6);
+   var Ri=RNR, tgt=(i===0?14:12);
+   t.setAttribute('x',CX+Math.cos(rad)*Ri);t.setAttribute('y',CY+Math.sin(rad)*Ri+3.6);
    t.setAttribute('text-anchor','middle');t.setAttribute('class','d2-nm');t.setAttribute('id','v2nm'+i);
    t.textContent=x.nm;t.setAttribute('style','cursor:pointer');t.setAttribute('role','button');
-   t.addEventListener('click',function(ev){ev.stopPropagation();try{play(x.st)}catch(e){}});
    gN.appendChild(t);
+   for(var fit=0;fit<5;fit++){
+    var bb=t.getBBox();
+    var dx=Math.max(bb.x-CX,0,CX-(bb.x+bb.width)), dy=Math.max(bb.y-CY,0,CY-(bb.y+bb.height));
+    var d=Math.sqrt(dx*dx+dy*dy), need=(122+tgt)-d;
+    if(Math.abs(need)<0.25)break;
+    Ri+=need;
+    t.setAttribute('x',CX+Math.cos(rad)*Ri);t.setAttribute('y',CY+Math.sin(rad)*Ri+3.6);
+   }
+   if(i===0){var b0=t.getBBox(); if(b0.x+b0.width>198){var sh=198-(b0.x+b0.width); t.setAttribute('x',(CX+Math.cos(rad)*Ri+sh).toFixed(1));}}
+   t.addEventListener('click',function(ev){ev.stopPropagation();try{play(x.st)}catch(e){}});
    var l=document.createElementNS(NS,'line');
    l.setAttribute('x1',CX+Math.cos(rad)*(R-4));l.setAttribute('y1',CY+Math.sin(rad)*(R-4));
    l.setAttribute('x2',CX+Math.cos(rad)*(R+9));l.setAttribute('y2',CY+Math.sin(rad)*(R+9));
@@ -2122,7 +2132,7 @@ body[data-period="isha"] #v2 .d2-bg .d2-photo{background-image:url(/quran-trial/
 #v2 .d2-core .d2-who{font-size:15.5px!important}
 #v2 .d2-core .d2-sub{font-size:11.5px!important}
 #v2 .d2-whoWrap{height:50px!important}
-#v2 .d2-cd{margin-top:-61px!important}
+#v2 .d2-cd{margin-top:-33px!important}
 #v2 .d2-ava.d2-flag .d2-ph{inset:-2.5px!important}
 #v2 .d2-ava.d2-flag .d2-ring{box-shadow:0 0 14px rgba(240,212,147,.30)!important}
 #v2 .d2-qk #v2fav svg{transform:scale(1.3) translateY(-1.4px);transform-origin:50% 50%}</style>
