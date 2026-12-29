@@ -1974,7 +1974,7 @@ function photoOf(id){
   var ks=['basit','minshawi','husary','banna','tablawi','rifai','huthaifi','ghamdi','yassen','sayegh'];
   for(var i=0;i<ks.length;i++)if(id.indexOf(ks[i])>=0&&IMGS[ks[i]]&&IMGS[ks[i]].f)return IMGS[ks[i]].f;
   if(IMGS[id]&&IMGS[id].f)return IMGS[id].f;
-  for(var q=0;q<ALL.length;q++){var S=ALL[q];if(S&&S.id===id&&S.img==='flag-eg')return '/avatars/flag-eg.png';}
+  for(var q=0;q<ALL.length;q++){var S=ALL[q];if(S&&S.id===id&&S.img==='flag-eg')return '/quran-trial/img/flag-eg-sq.png';}
  }catch(e){}
  return '/quran-trial/img/ico.png';
 }
@@ -2034,7 +2034,7 @@ function v2ring(){
   if(who)who.textContent=st2.n||'';
   if(sub)sub.textContent=st2.d||'إذاعة قرآنية';
   var ph=$('v2ph0');
-  if(ph)ph.style.backgroundImage='url("'+photoOf(st2.id)+'")';
+  if(ph){ph.style.backgroundImage='url("'+photoOf(st2.id)+'")';var av=$('v2ava');if(av)av.classList.toggle('d2-flag',photoOf(st2.id).indexOf('flag-eg')>=0);}
  }
  var n=$('v2n');
  if(n)n.textContent=arD(ALL.length);
@@ -2122,5 +2122,7 @@ body[data-period="isha"] #v2 .d2-bg .d2-photo{background-image:url(/quran-trial/
 #v2 .d2-core .d2-who{font-size:15.5px!important}
 #v2 .d2-core .d2-sub{font-size:11.5px!important}
 #v2 .d2-whoWrap{height:50px!important}
-#v2 .d2-cd{margin-top:-61px!important}</style>
+#v2 .d2-cd{margin-top:-61px!important}
+#v2 .d2-ava.d2-flag .d2-ph{inset:-2.5px!important}
+#v2 .d2-ava.d2-flag .d2-ring{box-shadow:0 0 14px rgba(240,212,147,.30)!important}</style>
 </body></html>
